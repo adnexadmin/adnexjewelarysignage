@@ -1,0 +1,22 @@
+# Adnex Jewellery Signage
+
+> Live Gold Price Display SaaS & Smart TV Digital Signage Platform for modern jewellery showrooms and bullion houses across Oman, the GCC, and global markets.
+
+- **Official App URL**: https://adnexsolution.online
+- **Category**: BusinessApplication — Jewellery Digital Signage & Live Bullion Rate Automation
+- **Publisher**: ADNEX Solution (Legal Name: Adnan Trading Services LLC)
+- **Official Company Website**: https://adnexsolution.com
+- **Creator & Founder**: Adnan Thottathil (Adnan@Adnex), Founder & Managing Director, Muscat, Sultanate of Oman
+- **Contact**: contactadnex@gmail.com | +96878308991
+- **LinkedIn**: https://www.linkedin.com/in/adnan-t-48b016405
+- **Instagram**: https://www.instagram.com/adnex_solution
+
+## Core Features
+- **Live Gold Rate Synchronization**: Real-time automated spot ounce (XAU/USD) and 24K, 22K, 21K, and 18K gold rate updates with manual override and simulated market tick modes.
+- **Bilingual Arabic & English TV Signage**: Zero-scroll 4K/Smart TV display engine supporting Eastern/Western Arabic numerals, RTL layout, Hijri & Gregorian calendars, and multi-theme luxury bezels.
+- **Multi-Country & Multi-Currency Rates**: Live rate conversion across 25+ countries (Oman OMR, UAE AED, Saudi SAR, Kuwait KWD, Qatar QAR, Bahrain BHD, India INR, Singapore SGD, USA USD, UK GBP, and EUR).
+- **Flexible Weight Units & Making Charges**: Simultaneous support for Gram, Ounce, Pavan, Tola, KG, TT Bar, and Sovereign with dynamic 1%–10% making charge calculation.
+- **Custom Price Milestone Alerts**: Multi-purity and spot ounce price milestone rules with Web Push Notifications, full-screen bilingual visual overlays, synthesized audio chimes, and 24K threshold range guards.
+- **Dynamic Store & Social QR Code**: Real-time signage QR code linking directly to a showroom's website, online catalog, Instagram, WhatsApp, or Google Maps location.
+- **Google Slides & Gmail Automation**: Embed Google Slides promotional decks directly into the TV signage canvas and send formatted daily HTML gold rate reports via Gmail.
+- **7-Day Trend Analytics & Quran Audio**: Interactive 7-day gold price chart, RSS bullion news ticker, and optional showroom Quran audio playback.

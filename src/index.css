@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-50: #fdfbf2;
+  --color-gold-100: #faf4d8;
+  --color-gold-200: #f3e6aa;
+  --color-gold-300: #e7d272;
+  --color-gold-400: #d9b641;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #9d781b;
+  --color-gold-700: #7e5c18;
+  --color-gold-800: #674a18;
+  --color-gold-900: #583e18;
+  --color-gold-950: #1a1307;
+  
+  --color-charcoal-800: #1a1a1a;
+  --color-charcoal-900: #0a0a0a;
+  --color-charcoal-950: #050505;
+
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Cinzel", serif;
+  --font-cairo: "Cairo", sans-serif;
+}
+
+/* Default HTML/Body allows vertical scrolling for Landing Page, disables horizontal overflow */
+html, body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: #2b1d06;
+  min-height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+/* Strict No-Scroll Rule for Live Signage TV Display */
+body.signage-active,
+.signage-fixed-container {
+  overflow: hidden !important;
+  height: 100vh !important;
+  width: 100vw !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Glowing Text Accents */
+.gold-text-glow {
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.65);
+}
+.gold-box-glow {
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+}
+
+/* Infinite Seamless Ticker */
+.ticker-container {
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.ticker-wrapper {
+  display: inline-block;
+  animation: ticker 32s linear infinite;
+}
+@keyframes ticker {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); } /* We will repeat the string twice to make it infinite */
+}
+
+/* Premium Entrance Animations */
+@keyframes subtle-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-entrance {
+  animation: subtle-entrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes luxury-zoom {
+  0% { transform: scale(1.0) translate(0px, 0px); }
+  50% { transform: scale(1.06) translate(-2px, -3px); }
+  100% { transform: scale(1.0) translate(0px, 0px); }
+}
+.animate-luxury-zoom {
+  animation: luxury-zoom 16s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Custom Hide Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+@keyframes soundWave {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1.1); }
+}
+.animate-soundwave {
+  animation: soundWave 0.7s ease-in-out infinite;
+  transform-origin: bottom;
+}

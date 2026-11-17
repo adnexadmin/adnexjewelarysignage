@@ -1,0 +1,8 @@
+{
+  "name": "Adnex Jewellery Signage — Live Gold Price Display SaaS",
+  "description": "Premium multi-language cloud platform for modern jewellery showrooms and live gold rate automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
