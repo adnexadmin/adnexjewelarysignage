@@ -1,14 +1,15 @@
 import React from 'react';
-import { User, Shield, Tv, Sparkles } from 'lucide-react';
-import appLogoImg from '../assets/images/app_gold_logo_1788750516306.jpg';
+import { ArrowRight } from 'lucide-react';
+import { AdnexGoldEmblem } from './AdnexGoldEmblem';
 
 interface SaaSHeaderProps {
-  selectedCountry: string;
-  onCountryChange: (country: string) => void;
+  selectedCountry?: string;
+  onCountryChange?: (country: string) => void;
   selectedLang: string;
   onLangChange: (lang: string) => void;
   currentView: 'saas' | 'admin' | 'signage';
   onNavigateView: (view: 'saas' | 'admin' | 'signage') => void;
+  onOpenPortal?: () => void;
 }
 
 export const COUNTRIES = [
@@ -45,87 +46,80 @@ export const COUNTRIES = [
 ];
 
 export const LANGUAGES = [
-  { code: 'en', name: 'English' },
-  { code: 'ar', name: 'العربية' },
-  { code: 'hi', name: 'हिंदी' },
-  { code: 'fr', name: 'Français' },
+  { code: 'en', name: 'EN' },
+  { code: 'ar', name: 'AR' },
 ];
 
 export function SaaSHeader({
-  selectedCountry,
-  onCountryChange,
   selectedLang,
   onLangChange,
   currentView,
-  onNavigateView
+  onNavigateView,
+  onOpenPortal,
 }: SaaSHeaderProps) {
-  // Only display header on the SaaS Landing Page
   if (currentView !== 'saas') {
     return null;
   }
 
-  const activeCountry = COUNTRIES.find(c => c.name === selectedCountry) || COUNTRIES[0];
+  const isAr = selectedLang === 'ar';
 
   return (
-    <header className="bg-gradient-to-r from-[#2e1d05]/95 via-[#4a340b]/95 to-[#241603]/95 border-b border-gold-400/30 sticky top-0 z-50 backdrop-blur-md px-4 lg:px-8 py-2.5 flex items-center justify-between shadow-[0_4px_25px_rgba(0,0,0,0.4)]">
-      {/* Left: Round Adnex Logo Medallion */}
-      <div 
-        onClick={() => onNavigateView('saas')}
-        className="flex items-center space-x-3 cursor-pointer group select-none"
-      >
-        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-gradient-to-br from-gold-100 via-amber-300 via-gold-400 to-amber-700 p-0.5 shadow-[0_0_20px_rgba(255,215,0,0.7)] group-hover:scale-105 transition-transform duration-200">
-          <div className="w-full h-full bg-[#180f02] rounded-full overflow-hidden flex items-center justify-center p-0.5">
-            <img 
-              src={appLogoImg} 
-              alt="Adnex Jewellery Signage — ADNEX Solution" 
-              className="w-full h-full object-cover rounded-full drop-shadow-[0_0_8px_rgba(212,175,55,0.7)]" 
-              referrerPolicy="no-referrer"
-            />
-          </div>
-        </div>
-      </div>
+    <header className="saas-no-outlines sticky top-0 z-50 w-full max-w-full overflow-x-clip bg-[#120205]/92 backdrop-blur-xl shadow-[0_18px_42px_rgba(0,0,0,0.75)] transition-colors duration-200">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+        {/* Left: Pure Borderless Die-Cut 3D Champagne Gold ADNEX Sticker Crest + Serif Title */}
+        <button
+          type="button"
+          onClick={() => {
+            onNavigateView('saas');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="flex items-center gap-2 sm:gap-3 cursor-pointer group min-w-0 flex-1 bg-transparent border-0 rounded-none text-left"
+        >
+          <AdnexGoldEmblem className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 group-hover:scale-105 transition-transform drop-shadow-[0_6px_14px_rgba(0,0,0,0.82)]" />
+          <span className="font-editorial-serif font-semibold text-[13px] xs:text-sm sm:text-lg tracking-[0.08em] sm:tracking-[0.18em] text-[#F5F3EF] truncate block">
+            {isAr ? (
+              <span className="font-amiri tracking-normal text-base sm:text-xl text-[#D4AF37]">
+                أدنيكس للمجوهرات
+              </span>
+            ) : (
+              'ADNEX JEWELLERY'
+            )}
+          </span>
+        </button>
 
-      {/* Right: Country Flag and Language Selectors */}
-      <div className="flex items-center space-x-2 sm:space-x-3">
-        {/* Country Selector with Flag */}
-        <div className="flex items-center space-x-2 bg-[#3b2707]/90 border border-gold-400/40 rounded-lg px-2.5 py-1.5 shadow-inner">
-          <div className="flex items-center space-x-1 shrink-0">
-            <img 
-              src={`https://flagcdn.com/w40/${activeCountry.code.toLowerCase()}.png`} 
-              alt={`${activeCountry.name} flag`}
-              className="w-5 h-3.5 object-cover rounded-[2px] shrink-0 border border-gold-400/40 shadow-sm"
-              onError={(e) => {
-                (e.target as HTMLElement).style.display = 'none';
-              }}
-            />
-            <span className="text-sm leading-none">{activeCountry.flag}</span>
+        {/* Right: Compact 7D EN / AR Toggle + Circular Arrow Portal Button (Zero Mobile Clipping) */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div
+            role="group"
+            aria-label="Language Switcher"
+            className="flex items-center gap-0.5 sm:gap-1 rounded-full surface-7d-well p-1 shrink-0"
+          >
+            {LANGUAGES.map((l) => {
+              const active = selectedLang === l.code;
+              return (
+                <button
+                  key={l.code}
+                  type="button"
+                  onClick={() => onLangChange(l.code)}
+                  className={`min-h-[28px] sm:min-h-[30px] px-2.5 sm:px-3.5 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider sm:tracking-widest transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                    active ? 'pill-7d-recessed-active' : 'pill-7d-extruded'
+                  }`}
+                >
+                  {l.name}
+                </button>
+              );
+            })}
           </div>
-          <select
-            value={selectedCountry}
-            onChange={(e) => onCountryChange(e.target.value)}
-            className="bg-transparent text-xs font-bold text-gold-100 focus:outline-none cursor-pointer pr-1"
-          >
-            {COUNTRIES.map(c => (
-              <option key={c.code} value={c.name} className="bg-[#241604] text-gold-100 font-medium">
-                {c.flag} {c.name} ({c.currency})
-              </option>
-            ))}
-          </select>
-        </div>
 
-        {/* Language Selector */}
-        <div className="flex items-center space-x-1.5 bg-[#3b2707]/90 border border-gold-400/40 rounded-lg px-2.5 py-1.5 shadow-inner">
-          <select
-            value={selectedLang}
-            onChange={(e) => onLangChange(e.target.value)}
-            className="bg-transparent text-xs font-bold text-gold-100 focus:outline-none cursor-pointer pr-1"
+          <button
+            type="button"
+            onClick={() => onOpenPortal?.()}
+            aria-label={isAr ? 'الدخول إلى بوابة المعرض' : 'Open Showroom Login & Sign-Up Portal'}
+            title={isAr ? 'بوابة المعرض' : 'Showroom Portal'}
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full btn-champagne-bronze flex items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer shrink-0"
           >
-            {LANGUAGES.map(l => (
-              <option key={l.code} value={l.code} className="bg-[#241604] text-gold-100 font-medium">
-                {l.name}
-              </option>
-            ))}
-          </select>
+            <ArrowRight className={`w-4 h-4 ${isAr ? 'rotate-180' : ''}`} />
+          </button>
         </div>
       </div>
     </header>

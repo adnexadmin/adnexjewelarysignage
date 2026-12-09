@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <defs>
+    <linearGradient id="gMain" x1="12" y1="6" x2="68" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF6D6" />
+      <stop offset="22%" stop-color="#ECD078" />
+      <stop offset="52%" stop-color="#D4AF37" />
+      <stop offset="80%" stop-color="#9E791E" />
+      <stop offset="100%" stop-color="#E6C86E" />
+    </linearGradient>
+    <linearGradient id="gBright" x1="68" y1="10" x2="12" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#856315" />
+      <stop offset="40%" stop-color="#D4AF37" />
+      <stop offset="80%" stop-color="#FAEAA8" />
+      <stop offset="100%" stop-color="#FFFBE8" />
+    </linearGradient>
+    <linearGradient id="gShadow" x1="28" y1="18" x2="64" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D784" />
+      <stop offset="48%" stop-color="#B89026" />
+      <stop offset="100%" stop-color="#694C0D" />
+    </linearGradient>
+    <linearGradient id="gDiamond" x1="40" y1="4" x2="40" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="46%" stop-color="#F6E092" />
+      <stop offset="100%" stop-color="#A68020" />
+    </linearGradient>
+  </defs>
+  <path d="M40 4.5L46.2 13.4L40 20.2L33.8 13.4L40 4.5Z" fill="url(#gDiamond)" />
+  <path d="M27.4 16.4L30.8 18.8L27.4 21.4L24.2 18.8L27.4 16.4Z" fill="url(#gBright)" opacity="0.92" />
+  <path d="M52.6 16.4L55.8 18.8L52.6 21.4L49.2 18.8L52.6 16.4Z" fill="url(#gMain)" opacity="0.92" />
+  <path d="M21 48.5C20.2 35.8 26.8 25.2 35.4 21.2C28.8 27.6 25.4 37.2 25.8 46.8L21 48.5Z" fill="url(#gBright)" opacity="0.88" />
+  <path d="M59 48.5C59.8 35.8 53.2 25.2 44.6 21.2C51.2 27.6 54.6 37.2 54.2 46.8L59 48.5Z" fill="url(#gShadow)" opacity="0.88" />
+  <path d="M40 21.5L15.6 69.2H24.6L40 37.4L42.2 30.8L40 21.5Z" fill="url(#gMain)" />
+  <path d="M40 21.5L17.4 66.2H20.2L40 27.8V21.5Z" fill="url(#gBright)" opacity="0.78" />
+  <path d="M40 21.5L64.4 69.2H54.4L38.8 36.2L40 21.5Z" fill="url(#gShadow)" />
+  <path d="M21.8 52.8C28.2 49.4 34 48.2 40 48.2C46 48.2 51.8 49.4 58.2 52.8L55.6 57.2C49.8 54.4 44.8 53.3 40 53.3C35.2 53.3 30.2 54.4 24.4 57.2L21.8 52.8Z" fill="url(#gBright)" />
+  <path d="M40 44.2L45.4 51.2L40 58.2L34.6 51.2L40 44.2Z" fill="url(#gDiamond)" />
+  <path d="M12.2 67.6H28.4L26.6 71.4H14L12.2 67.6Z" fill="url(#gMain)" />
+  <path d="M51.6 67.6H67.8L66 71.4H53.4L51.6 67.6Z" fill="url(#gMain)" />
+</svg>

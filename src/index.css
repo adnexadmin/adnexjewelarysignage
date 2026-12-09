@@ -1,122 +1,491 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-gold-50: #fdfbf2;
-  --color-gold-100: #faf4d8;
-  --color-gold-200: #f3e6aa;
-  --color-gold-300: #e7d272;
-  --color-gold-400: #d9b641;
-  --color-gold-500: #d4af37;
-  --color-gold-600: #9d781b;
-  --color-gold-700: #7e5c18;
-  --color-gold-800: #674a18;
-  --color-gold-900: #583e18;
-  --color-gold-950: #1a1307;
-  
-  --color-charcoal-800: #1a1a1a;
-  --color-charcoal-900: #0a0a0a;
-  --color-charcoal-950: #050505;
+  --color-bronze-200: #e8dac5;
+  --color-bronze-300: #dfc8a6;
+  --color-bronze-400: #c8ad88;
+  --color-bronze-500: #a88b63;
+  --color-bronze-600: #8a704c;
 
-  --font-sans: "Inter", sans-serif;
-  --font-serif: "Cinzel", serif;
-  --font-cairo: "Cairo", sans-serif;
+  --color-maroon-deep: #26050b;
+  --color-maroon-void: #120205;
+  --color-espresso-canvas: #140d0b;
+  --color-espresso-elevated: #1c1310;
+  --color-obsidian-canvas: #0a0808;
+  --color-alabaster-text: #f5f3ef;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-ruqaa: "Aref Ruqaa", "Amiri", Georgia, serif;
+  --font-amiri: "Amiri", "Cormorant Garamond", Georgia, serif;
+  --font-tajawal: "Tajawal", "Cairo", system-ui, sans-serif;
+  --font-cairo: "Tajawal", "Cairo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* Default HTML/Body allows vertical scrolling for Landing Page, disables horizontal overflow */
-html, body {
-  overflow-x: hidden;
-  overflow-y: auto;
-  background-color: #2b1d06;
-  min-height: 100vh;
-  width: 100vw;
+/* ============================================================================
+   7D TACTILE NEUMORPHISM (SOFT-UI) — ZERO FRAME OUTLINES, DEEP SPECULAR RIM
+   VELVET MAROON (#26050B -> #120205), DEEP ESPRESSO (#140D0B), OBSIDIAN (#0A0808)
+   & MUTED CHAMPAGNE-BRONZE (#C8AD88)
+   ============================================================================ */
+:root {
+  --surface-canvas: #0a0808;
+  --surface-espresso: #140d0b;
+  --surface-elevated: #1d1411;
+  --surface-well: #090606;
+  --text-primary: #f5f3ef;
+  --text-bronze: #c8ad88;
+  --text-muted: #b5a99e;
+
+  /* True 7D Raised Card Shadows: deep ambient drop + top-left specular rim highlight */
+  --shadow-7d-espresso:
+    0 24px 48px rgba(0, 0, 0, 0.78),
+    0 10px 22px rgba(0, 0, 0, 0.58),
+    inset 0 1px 1px rgba(255, 235, 205, 0.14),
+    inset 1px 0 1px rgba(255, 235, 205, 0.08),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.62);
+
+  --shadow-7d-obsidian:
+    0 24px 48px rgba(0, 0, 0, 0.85),
+    0 10px 22px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 235, 205, 0.12),
+    inset 1px 0 1px rgba(255, 235, 205, 0.06),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.7);
+
+  /* Deep Recessed / Pressed Tactile Well */
+  --shadow-7d-well:
+    inset 4px 5px 14px rgba(0, 0, 0, 0.88),
+    inset -2px -2px 8px rgba(255, 235, 205, 0.06),
+    0 1px 0 rgba(255, 235, 205, 0.07);
+
+  /* Extruded Tactile Inactive Button */
+  --shadow-7d-extruded-btn:
+    0 10px 22px rgba(0, 0, 0, 0.68),
+    inset 0 1px 1px rgba(255, 235, 205, 0.15),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.55);
+
+  /* Recessed Tactile Active / Pressed Pill */
+  --shadow-7d-recessed-active:
+    inset 3px 4px 10px rgba(0, 0, 0, 0.88),
+    inset -2px -2px 6px rgba(255, 235, 205, 0.09),
+    0 1px 0 rgba(255, 235, 205, 0.1);
+}
+
+/* Strip all 1px frame outlines across BOTH the Landing Page and the Live Signage Dashboard */
+.saas-no-outlines,
+.saas-no-outlines *,
+.saas-no-outlines *::before,
+.saas-no-outlines *::after,
+.signage-no-outlines,
+.signage-no-outlines *,
+.signage-no-outlines *::before,
+.signage-no-outlines *::after {
+  border: none !important;
+  outline: none !important;
+}
+
+/* 7D Tactile Neumorphic Surfaces for the Live Signage Dashboard (Dark & Light Themes) */
+.signage-7d-card {
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, 0.72),
+    0 8px 18px rgba(0, 0, 0, 0.52),
+    inset 0 1px 1px rgba(255, 235, 205, 0.14),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.56);
+}
+
+.signage-7d-well {
+  box-shadow:
+    inset 4px 5px 14px rgba(0, 0, 0, 0.82),
+    inset -2px -2px 8px rgba(255, 235, 205, 0.06),
+    0 1px 0 rgba(255, 235, 205, 0.08);
+}
+
+.signage-7d-light-card {
+  box-shadow:
+    0 18px 36px rgba(43, 6, 12, 0.12),
+    0 6px 14px rgba(43, 6, 12, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 6px rgba(138, 112, 76, 0.14);
+}
+
+.signage-7d-light-well {
+  box-shadow:
+    inset 3px 4px 10px rgba(43, 6, 12, 0.12),
+    inset -2px -2px 8px rgba(255, 255, 255, 0.85);
+}
+
+/* Single-Color Deep Velvet Maroon Hero & Feature Stage */
+.velvet-maroon-stage {
+  background: radial-gradient(circle at 68% 36%, #340811 0%, #26050b 46%, #120205 100%);
+  box-shadow:
+    0 32px 68px rgba(0, 0, 0, 0.85),
+    inset 0 1px 1px rgba(255, 235, 205, 0.16),
+    inset 1px 0 1px rgba(255, 235, 205, 0.08),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* Full-Bleed Model Parallax Backdrop (Scroll on mobile, Fixed parallax on desktop) */
+.parallax-stage {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+@media (min-width: 1024px) {
+  .parallax-stage {
+    background-attachment: fixed;
+  }
+}
+
+/* Raised 7D Soft-UI Card Surfaces (Zero Border Lines) */
+.surface-7d-espresso {
+  background: linear-gradient(155deg, rgba(31, 20, 17, 0.96) 0%, rgba(18, 12, 10, 0.97) 100%);
+  box-shadow: var(--shadow-7d-espresso);
+  backdrop-filter: blur(18px);
+}
+
+.surface-7d-obsidian {
+  background: linear-gradient(155deg, rgba(20, 14, 14, 0.96) 0%, rgba(10, 8, 8, 0.98) 100%);
+  box-shadow: var(--shadow-7d-obsidian);
+  backdrop-filter: blur(18px);
+}
+
+.surface-7d-well {
+  background: #0a0606;
+  box-shadow: var(--shadow-7d-well);
+}
+
+.surface-7d-maroon-glass {
+  background: linear-gradient(155deg, rgba(44, 7, 14, 0.86) 0%, rgba(22, 3, 7, 0.9) 100%);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.76),
+    inset 0 1px 1px rgba(255, 235, 205, 0.15),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+}
+
+/* Tactile 7D Interactive Pill / Button States */
+.pill-7d-extruded {
+  background: linear-gradient(145deg, #211613 0%, #130c0a 100%);
+  color: #c8bca8;
+  box-shadow: var(--shadow-7d-extruded-btn);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.pill-7d-extruded:hover {
+  color: #f5f3ef;
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 26px rgba(0, 0, 0, 0.74),
+    inset 0 1px 1px rgba(255, 235, 205, 0.22),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.pill-7d-extruded:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-7d-recessed-active);
+}
+
+.pill-7d-recessed-active {
+  background: #090505;
+  color: #dfc8a6;
+  box-shadow: var(--shadow-7d-recessed-active);
+  transform: translateY(0.5px);
+}
+
+.maroon-watermark {
+  background: linear-gradient(180deg, rgba(200, 173, 136, 0.16) 0%, rgba(200, 173, 136, 0.05) 65%, rgba(18, 2, 5, 0) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Muted Champagne-Bronze Extruded 3D CTA (#C8AD88) */
+.btn-champagne-bronze {
+  background: linear-gradient(145deg, #dfc8a6 0%, #c8ad88 52%, #a88b63 100%);
+  color: #140d0b;
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.75),
+    inset 0 1px 1px rgba(255, 248, 235, 0.65),
+    inset 0 -2px 5px rgba(58, 38, 16, 0.45);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-champagne-bronze:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 22px 42px rgba(0, 0, 0, 0.8),
+    inset 0 1px 2px rgba(255, 250, 240, 0.78),
+    inset 0 -2px 5px rgba(58, 38, 16, 0.45);
+}
+
+.btn-champagne-bronze:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow:
+    inset 3px 4px 10px rgba(45, 28, 10, 0.58),
+    inset -1px -1px 4px rgba(255, 245, 225, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.bronze-metallic-text {
+  background: linear-gradient(135deg, #a88b63 0%, #dfc8a6 50%, #c8ad88 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signage Engine Legacy Utility Preserved for Fullscreen Signage Display Only */
+.neu-btn-gold {
+  background: linear-gradient(135deg, #c59b27 0%, #f5e6ad 50%, #b38728 100%);
+  color: #042b22;
+  box-shadow: 0 14px 30px -8px rgba(197, 155, 39, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.76);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.neu-btn-gold:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.gold-metallic-text {
+  background: linear-gradient(135deg, #b38728 0%, #f5e6ad 48%, #c59b27 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-ruqaa {
+  font-family: "Aref Ruqaa", "Amiri", Georgia, serif;
+}
+
+.font-amiri {
+  font-family: "Amiri", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-tajawal {
+  font-family: "Tajawal", "Cairo", system-ui, sans-serif;
+}
+
+.font-editorial-serif {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
+}
+
+[dir="rtl"] .font-serif {
+  font-family: "Amiri", "Aref Ruqaa", "Cormorant Garamond", Georgia, serif;
+}
+
+[dir="rtl"] .font-sans {
+  font-family: "Tajawal", "Cairo", system-ui, sans-serif;
+}
+
+/* Custom Luxury Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 173, 136, 0.32);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 173, 136, 0.65);
+}
+
+/* Responsive Signage Viewport: Scrollable on mobile (<1024px), strict 100vh TV lock on desktop/TV (>=1024px) */
+body.signage-active {
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: #0a0808;
+  width: 100vw;
+  min-height: 100vh;
 }
 
-/* Strict No-Scroll Rule for Live Signage TV Display */
-body.signage-active,
 .signage-fixed-container {
-  overflow: hidden !important;
-  height: 100vh !important;
-  width: 100vw !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  touch-action: none;
-  user-select: none;
+  width: 100%;
+  min-height: 100vh;
+  max-width: 100vw;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Glowing Text Accents */
+@media (min-width: 1024px) {
+  body.signage-active {
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .signage-fixed-container {
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+  }
+}
+
+/* Luxury Glow Effects for Signage View */
 .gold-text-glow {
-  text-shadow: 0 0 12px rgba(212, 175, 55, 0.65);
-}
-.gold-box-glow {
-  box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+  text-shadow: 0 0 14px rgba(212, 175, 55, 0.45), 0 0 28px rgba(197, 155, 39, 0.18);
 }
 
-/* Infinite Seamless Ticker */
+.gold-box-glow {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.14), inset 0 0 16px rgba(212, 175, 55, 0.08);
+}
+
+/* Continuous Marquee Ticker Animations */
 .ticker-container {
   overflow: hidden;
   white-space: nowrap;
-  display: flex;
-  align-items: center;
-  width: 100%;
+  position: relative;
 }
+
 .ticker-wrapper {
   display: inline-block;
-  animation: ticker 32s linear infinite;
-}
-@keyframes ticker {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); } /* We will repeat the string twice to make it infinite */
+  white-space: nowrap;
+  animation: ticker-scroll 45s linear infinite;
 }
 
-/* Premium Entrance Animations */
-@keyframes subtle-entrance {
+.ticker-wrapper:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-scroll {
   0% {
-    opacity: 0;
-    transform: translateY(14px);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(-50%, 0, 0);
   }
 }
-.animate-entrance {
-  animation: subtle-entrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+/* Smooth Ken Burns Slow-Zoom Motion (scale(1.0) -> scale(1.08)) */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
 }
 
-@keyframes luxury-zoom {
-  0% { transform: scale(1.0) translate(0px, 0px); }
-  50% { transform: scale(1.06) translate(-2px, -3px); }
-  100% { transform: scale(1.0) translate(0px, 0px); }
-}
 .animate-luxury-zoom {
-  animation: luxury-zoom 16s ease-in-out infinite;
+  animation: ken-burns 11s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-@keyframes spin-slow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-.animate-spin-slow {
-  animation: spin-slow 20s linear infinite;
+@media (prefers-reduced-motion: reduce) {
+  .animate-luxury-zoom,
+  .ticker-wrapper {
+    animation: none;
+  }
 }
 
-/* Custom Hide Scrollbar */
+/* Audio Wave Visualization Animation */
+@keyframes soundwave-bar {
+  0%, 100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+.animate-soundwave {
+  animation: soundwave-bar 0.7s ease-in-out infinite;
+}
+
+/* Hide scrollbars nicely */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-@keyframes soundWave {
-  0%, 100% { transform: scaleY(0.45); }
-  50% { transform: scaleY(1.1); }
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
-.animate-soundwave {
-  animation: soundWave 0.7s ease-in-out infinite;
-  transform-origin: bottom;
+
+.animate-spin-slow {
+  animation: slow-spin 12s linear infinite;
 }
+
+/* Luxury Web-App Splash Screen Compositor Animations */
+@keyframes splash-shimmer {
+  0% {
+    transform: translate3d(-35%, 0, 0);
+  }
+  100% {
+    transform: translate3d(35%, 0, 0);
+  }
+}
+
+@keyframes splash-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes splash-progress {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+.animate-splash-shimmer {
+  animation: splash-shimmer 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform;
+}
+
+.animate-splash-rise {
+  animation: splash-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-splash-progress {
+  animation: splash-progress 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-splash-shimmer,
+  .animate-splash-rise,
+  .animate-splash-progress {
+    animation: none;
+  }
+}
+

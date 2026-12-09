@@ -3,6 +3,12 @@
   "name": "Adnex Jewellery Signage — Live Gold Price Display SaaS",
   "icons": [
     {
+      "src": "/adnex-official-sticker.png",
+      "type": "image/png",
+      "sizes": "622x907",
+      "purpose": "any"
+    },
+    {
       "src": "/app_logo.jpg",
       "type": "image/jpeg",
       "sizes": "512x512",

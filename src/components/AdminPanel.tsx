@@ -499,7 +499,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       <option value="charcoal-gold">Luxury Charcoal & Gold (Default)</option>
                       <option value="emerald-gold">Royal Emerald & Gold</option>
                       <option value="crimson-gold">Sultan's Burgundy & Gold</option>
-                      <option value="sapphire-gold">Midnight Ocean Sapphire & Gold</option>
                       <option value="obsidian-gold">Sleek Obsidian & Gold</option>
                       <option value="oman-national">🇴🇲 Oman National Day / العيد الوطني العماني</option>
                       <option value="eid-mubarak">🌙 Eid Mubarak Festive / عيد مبارك</option>

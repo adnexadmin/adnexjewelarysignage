@@ -11,7 +11,6 @@ import {
   Volume2,
   VolumeX,
   Send,
-  Tv,
   AlertTriangle,
   RefreshCw,
   Clock,
@@ -24,7 +23,6 @@ import {
   PriceAlertCondition,
   PriceAlertNotifyMode,
   PriceAlertRule,
-  PriceNotification,
 } from '../types';
 import {
   formatAlertPrice,
@@ -41,7 +39,6 @@ import {
 interface PriceAlertManagerProps {
   appState: AppState;
   onUpdateState: (updates: Partial<AppState>) => void;
-  onTestVisualAlert?: (notification: PriceNotification) => void;
 }
 
 const ASSET_OPTIONS: { value: PriceAlertAsset; label: string; short: string }[] = [
@@ -55,7 +52,6 @@ const ASSET_OPTIONS: { value: PriceAlertAsset; label: string; short: string }[] 
 export function PriceAlertManager({
   appState,
   onUpdateState,
-  onTestVisualAlert,
 }: PriceAlertManagerProps) {
   const defaultCurrency = appState.selectedCurrency || 'OMR';
 
@@ -192,33 +188,6 @@ export function PriceAlertManager({
     }
   };
 
-  const handleTestVisual = () => {
-    const target = parseFloat(targetPriceInput) || currentLivePrice;
-    if (playSound) {
-      playAlertChime(condition);
-    }
-    if (onTestVisualAlert) {
-      onTestVisualAlert({
-        type: condition === 'above' ? 'milestone_above' : 'milestone_below',
-        percentChange:
-          currentLivePrice > 0
-            ? Math.abs(((target - currentLivePrice) / currentLivePrice) * 100)
-            : 0,
-        oldPrice: currentLivePrice,
-        newPrice: target,
-        timestamp: Date.now(),
-        milestoneLabel:
-          label.trim() ||
-          `${asset} ${condition === 'above' ? 'Target High' : 'Target Low'} Milestone`,
-        assetLabel: getAssetDisplayName(asset),
-        targetPrice: target,
-        currencyCode: asset === 'OUNCE_USD' ? 'USD/oz' : effectiveCurrency,
-      });
-    } else {
-      showFeedback('info', 'Visual alert test triggered.');
-    }
-  };
-
   const handleAddRule = (e: React.FormEvent) => {
     e.preventDefault();
     const numericTarget = parseFloat(targetPriceInput);
@@ -347,19 +316,10 @@ export function PriceAlertManager({
           <button
             type="button"
             onClick={handleTestPush}
-            className="bg-[#1b1b1b] hover:bg-[#252525] border border-gold-500/40 text-gold-300 font-bold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider cursor-pointer flex items-center space-x-1.5 transition-all"
+            className="bg-[#1b1b1b] hover:bg-[#252525] text-[#DFC8A6] font-bold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider cursor-pointer flex items-center space-x-1.5 transition-all"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Test Push Alert</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleTestVisual}
-            className="bg-[#1b1b1b] hover:bg-[#252525] border border-amber-500/40 text-amber-300 font-bold px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider cursor-pointer flex items-center space-x-1.5 transition-all"
-          >
-            <Tv className="w-3.5 h-3.5" />
-            <span>Test Visual Overlay</span>
           </button>
         </div>
 

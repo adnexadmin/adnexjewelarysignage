@@ -20,7 +20,7 @@ import {
   Lock
 } from 'lucide-react';
 import { UserAccount, HelplineQuery } from '../types';
-import appLogoImg from '../assets/images/app_gold_logo_1788750516306.jpg';
+import { AdnexGoldEmblem } from './AdnexGoldEmblem';
 
 interface SuperAdminDashboardProps {
   onLogout: () => void;
@@ -122,11 +122,7 @@ export function SuperAdminDashboard({
       {/* SUPER ADMIN TOP BAR */}
       <header className="bg-charcoal-900 border-b border-gold-500/40 px-6 py-4 flex items-center justify-between shadow-xl">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-amber-700 p-0.5 shadow-[0_0_15px_rgba(212,175,55,0.4)] overflow-hidden">
-            <div className="w-full h-full bg-black rounded-[10px] overflow-hidden flex items-center justify-center">
-              <img src={appLogoImg} alt="Adnex Logo" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-            </div>
-          </div>
+          <AdnexGoldEmblem className="w-10 h-10 shrink-0 drop-shadow-[0_6px_14px_rgba(0,0,0,0.7)]" />
           <div>
             <div className="flex items-center space-x-2">
               <h1 className="text-lg font-serif font-black text-gold-300">

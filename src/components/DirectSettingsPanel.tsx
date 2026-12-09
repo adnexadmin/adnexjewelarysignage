@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { AppState, PriceNotification, Slide } from '../types';
+import { AppState, Slide } from '../types';
 import { GoogleSlidesManager } from './GoogleSlidesManager';
 import { GmailManager } from './GmailManager';
 import { PriceAlertManager } from './PriceAlertManager';
+import { AdnexGoldEmblem } from './AdnexGoldEmblem';
 import { 
   X, 
   Check, 
@@ -32,10 +33,9 @@ interface DirectSettingsPanelProps {
   appState: AppState;
   onApply: (updatedState: AppState) => void;
   onClose: () => void;
-  onTestVisualAlert?: (notification: PriceNotification) => void;
 }
 
-export const ALL_WEIGHT_UNITS = ['Gram', 'Ounce', 'Pavan', 'Tola', 'KG', 'TT Bar', 'Sovereign'] as const;
+export const ALL_WEIGHT_UNITS = ['Gram', 'Tola', 'Ounce', 'Pound', 'KG', 'Pavan', 'TT Bar', 'Sovereign'] as const;
 export const ALL_PURITY_OPTIONS = ['24K', '22K', '21K', '18K'] as const;
 export const GLOBAL_COUNTRIES = [
   'Oman', 'UAE', 'Saudi Arabia', 'Kuwait', 'Qatar', 'Bahrain', 
@@ -49,15 +49,14 @@ export function DirectSettingsPanel({
   appState,
   onApply,
   onClose,
-  onTestVisualAlert
 }: DirectSettingsPanelProps) {
   const [formData, setFormData] = useState<AppState>({
     ...appState,
     weightUnit: appState.weightUnit || 'Gram',
     selectedWeightUnits: appState.selectedWeightUnits || ['Gram', 'Ounce', 'KG'],
-    mainPurities: appState.mainPurities || ['18K', '21K', '24K'],
+    mainPurities: appState.mainPurities || ['24K', '22K', '21K', '18K'],
     multiCountryList: appState.multiCountryList || ['UAE', 'Saudi Arabia', 'Kuwait', 'USA'],
-    makingChargePercent: appState.makingChargePercent || 2,
+    makingChargePercent: appState.makingChargePercent ?? 2,
     priceAlerts: appState.priceAlerts || [],
     priceAlertLogs: appState.priceAlertLogs || [],
   });
@@ -81,18 +80,24 @@ export function DirectSettingsPanel({
     }
   };
 
-  // Slideshow photo upload handler
-  const handleSlidePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Slideshow photo or video upload handler
+  const [newVideoUrl, setNewVideoUrl] = useState('');
+
+  const handleSlideMediaUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      const isVideo = file.type.startsWith('video/');
       const reader = new FileReader();
       reader.onload = () => {
+        const dataUrl = reader.result as string;
         const newSlide: Slide = {
-          img: reader.result as string,
-          titleEn: "Custom Showroom Promotion",
-          titleAr: "عروض المعرض الخاصة",
-          subEn: "NEW COLLECTION",
-          subAr: "تشكيلة جديدة",
+          img: isVideo ? '' : dataUrl,
+          mediaType: isVideo ? 'video' : 'image',
+          videoUrl: isVideo ? dataUrl : undefined,
+          titleEn: isVideo ? "3D Jewellery Showcase Reel" : "Custom Showroom Promotion",
+          titleAr: isVideo ? "فيديو عرض المجوهرات الفاخر" : "عروض المعرض الخاصة",
+          subEn: isVideo ? "3D MOTION SHOWCASE" : "NEW COLLECTION",
+          subAr: isVideo ? "عرض مرئي ثلاثي الأبعاد" : "تشكيلة جديدة",
           descEn: "Explore pristine gold and diamond jewellery masterworks.",
           descAr: "استكشف أحدث ابتكارات وصياغات الذهب والماس."
         };
@@ -100,6 +105,24 @@ export function DirectSettingsPanel({
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const handleAddVideoUrl = () => {
+    const trimmed = newVideoUrl.trim();
+    if (!trimmed) return;
+    const newSlide: Slide = {
+      img: '',
+      mediaType: 'video',
+      videoUrl: trimmed,
+      titleEn: "3D Luxury Video Showcase",
+      titleAr: "عرض فيديو فاخر للمجوهرات",
+      subEn: "MOTION COLLECTION",
+      subAr: "مجموعة العرض المتحرك",
+      descEn: "Automated luxury collection loop on live showroom display.",
+      descAr: "عرض فيديو تلقائي لأحدث تصاميم الذهب والماس."
+    };
+    handleInputChange('slides', [...formData.slides, newSlide]);
+    setNewVideoUrl('');
   };
 
   // Delete slideshow photo
@@ -259,13 +282,13 @@ export function DirectSettingsPanel({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/95 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 z-50 font-sans">
-      <div className="border-2 border-gold-500/50 rounded-2xl bg-charcoal-950 w-full max-w-4xl h-[90vh] flex flex-col shadow-[0_0_60px_rgba(212,175,55,0.2)] overflow-hidden">
+    <div className="signage-no-outlines fixed inset-0 bg-black/92 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 z-50 font-sans">
+      <div className="surface-7d-obsidian rounded-3xl w-full max-w-4xl h-[90vh] flex flex-col overflow-hidden">
         
         {/* HEADER BAR */}
-        <div className="bg-charcoal-900 border-b border-gold-500/30 p-4 flex items-center justify-between">
+        <div className="bg-[#140D0B] p-4 flex flex-wrap items-center justify-between gap-3 shadow-[0_10px_24px_rgba(0,0,0,0.65)]">
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-500 flex items-center justify-center text-gold-400">
+            <div className="w-9 h-9 rounded-xl surface-7d-well flex items-center justify-center text-[#DFC8A6]">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
@@ -653,23 +676,19 @@ export function DirectSettingsPanel({
                   </div>
 
                   {/* Right Live QR Preview (4 cols) */}
-                  <div className="md:col-span-4 flex flex-col items-center justify-center bg-black/60 border border-gold-500/30 rounded-2xl p-4 text-center space-y-2">
-                    <span className="text-[9px] font-extrabold uppercase tracking-widest text-gold-400">
+                  <div className="md:col-span-4 flex flex-col items-center justify-center surface-7d-well rounded-2xl p-4 text-center space-y-2">
+                    <span className="text-[9px] font-extrabold uppercase tracking-widest text-[#C8AD88]">
                       Signage QR Preview
                     </span>
-                    <div className="p-2 bg-[#0b0b0b] border border-gold-500/45 rounded-xl relative shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                    <div className="p-2.5 bg-[#0b0b0b] rounded-xl relative shadow-[0_12px_28px_rgba(0,0,0,0.75)]">
                       <img
-                        src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=d4af37&bgcolor=0b0b0b&data=${encodeURIComponent(
+                        src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=c8ad88&bgcolor=0b0b0b&data=${encodeURIComponent(
                           normalizeQrUrl(formData.qrCodeText || '')
                         )}`}
                         alt="Live Store QR Preview"
                         className="w-24 h-24 object-contain"
                         referrerPolicy="no-referrer"
                       />
-                      <div className="absolute -top-[1px] -left-[1px] w-2 h-2 border-t-2 border-l-2 border-gold-500"></div>
-                      <div className="absolute -top-[1px] -right-[1px] w-2 h-2 border-t-2 border-r-2 border-gold-500"></div>
-                      <div className="absolute -bottom-[1px] -left-[1px] w-2 h-2 border-b-2 border-l-2 border-gold-500"></div>
-                      <div className="absolute -bottom-[1px] -right-[1px] w-2 h-2 border-b-2 border-r-2 border-gold-500"></div>
                     </div>
                     <div className="w-full leading-tight">
                       <p className="text-[11px] font-bold text-gold-300 uppercase tracking-wider truncate">
@@ -688,62 +707,130 @@ export function DirectSettingsPanel({
           {/* TAB 2: LOGO & MEDIA UPLOAD */}
           {activeTab === 'media' && (
             <div className="space-y-6">
-              {/* SHOP LOGO UPLOAD */}
-              <div className="border border-gold-500/20 bg-[#121212] p-5 rounded-2xl space-y-4">
-                <h3 className="text-xs font-extrabold text-gold-400 uppercase tracking-widest border-b border-white/10 pb-2">
-                  Direct Upload Shop Logo
-                </h3>
-
-                <div className="flex items-center space-x-6">
-                  {formData.shopLogoUrl ? (
-                    <div className="relative w-24 h-24 rounded-2xl overflow-hidden border-2 border-gold-500 bg-black p-2 flex items-center justify-center shrink-0">
-                      <img src={formData.shopLogoUrl} alt="Shop Logo" className="max-w-full max-h-full object-contain" />
-                      <button 
-                        onClick={() => handleInputChange('shopLogoUrl', undefined)}
-                        className="absolute top-1 right-1 bg-rose-600 text-white p-1 rounded-full text-xs"
-                        title="Remove logo"
+              {/* CUSTOM SHOWROOM LOGO UPLOAD (EXCLUSIVELY FOR SHOWROOM TV DISPLAY HEADER) */}
+              <div className="bg-[#121212] signage-7d-card p-5 rounded-2xl space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                  <div className="space-y-0.5">
+                    <h3 className="text-xs font-extrabold text-[#DFC8A6] uppercase tracking-widest">
+                      Custom Showroom TV Logo (Client Store Branding)
+                    </h3>
+                    <p className="text-[10px] text-gray-400">
+                      Applies exclusively to this showroom&apos;s Live TV Signage Header — official ADNEX Landing Page &amp; Splash branding remains unchanged.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="px-2.5 py-1 rounded-full surface-7d-well text-[10px] font-mono text-[#DFC8A6]">
+                      {formData.shopLogoUrl && !formData.shopLogoUrl.includes('app_gold_logo')
+                        ? 'Custom Shop Logo Active'
+                        : 'Using Default ADNEX Crest'}
+                    </span>
+                    {formData.shopLogoUrl && !formData.shopLogoUrl.includes('app_gold_logo') && (
+                      <button
+                        type="button"
+                        onClick={() => handleInputChange('shopLogoUrl', '')}
+                        className="px-3 py-1 rounded-full pill-7d-extruded text-[10px] font-bold text-[#DFC8A6] cursor-pointer"
                       >
-                        <X className="w-3 h-3" />
+                        Reset to Default
                       </button>
-                    </div>
-                  ) : (
-                    <div className="w-24 h-24 rounded-2xl border-2 border-dashed border-gold-500/40 bg-black/50 flex flex-col items-center justify-center text-center p-2 text-gray-400 shrink-0">
-                      <Upload className="w-6 h-6 text-gold-400 mb-1" />
-                      <span className="text-[9px] font-bold uppercase">No Logo</span>
-                    </div>
-                  )}
+                    )}
+                  </div>
+                </div>
 
-                  <div className="space-y-2">
-                    <label className="bg-gold-500 hover:bg-gold-400 text-black font-extrabold px-4 py-2 rounded-xl text-xs uppercase tracking-wider cursor-pointer inline-flex items-center space-x-2 shadow-md">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                  <div className="relative w-24 h-24 rounded-2xl surface-7d-well p-3 flex items-center justify-center shrink-0">
+                    {formData.shopLogoUrl && !formData.shopLogoUrl.includes('app_gold_logo') ? (
+                      <>
+                        <img
+                          src={formData.shopLogoUrl}
+                          alt="Custom Showroom TV Logo"
+                          style={{ background: 'transparent', border: 'none', borderRadius: 0 }}
+                          className="max-w-full max-h-full object-contain bg-transparent border-0 rounded-none drop-shadow-[0_6px_14px_rgba(0,0,0,0.75)]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleInputChange('shopLogoUrl', '')}
+                          className="absolute top-1.5 right-1.5 bg-rose-600 text-white p-1 rounded-full text-xs cursor-pointer"
+                          title="Remove custom showroom logo"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </>
+                    ) : (
+                      <AdnexGoldEmblem className="w-16 h-16 drop-shadow-[0_8px_16px_rgba(0,0,0,0.75)]" />
+                    )}
+                  </div>
+
+                  <div className="flex-1 space-y-2.5 min-w-0">
+                    <label className="btn-champagne-bronze font-extrabold px-4 py-2.5 rounded-full text-xs uppercase tracking-wider cursor-pointer inline-flex items-center space-x-2">
                       <Upload className="w-4 h-4" />
-                      <span>Upload Shop Logo Image</span>
+                      <span>Upload Showroom Logo (PNG / SVG)</span>
                       <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
                     </label>
+                    <input
+                      type="url"
+                      placeholder="Or paste transparent showroom PNG / SVG logo URL..."
+                      value={
+                        formData.shopLogoUrl && !formData.shopLogoUrl.includes('app_gold_logo')
+                          ? formData.shopLogoUrl
+                          : ''
+                      }
+                      onChange={(e) => handleInputChange('shopLogoUrl', e.target.value)}
+                      className="w-full surface-7d-well rounded-xl px-3.5 py-2 text-xs text-[#F5F3EF] placeholder:text-gray-500"
+                    />
                     <p className="text-[10px] text-gray-400">
-                      Supports PNG, JPG, WebP transparent logos. Appears prominently on header display.
+                      Displays as a clean, borderless transparent sticker inside your showroom TV header (e.g. Modern Jewellery House L.L.C.).
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* SLIDESHOW PHOTOS UPLOAD */}
+              {/* SLIDESHOW PHOTOS & VIDEOS UPLOAD */}
               <div className="border border-gold-500/20 bg-[#121212] p-5 rounded-2xl space-y-4">
-                <div className="flex justify-between items-center border-b border-white/10 pb-2">
+                <div className="flex flex-wrap justify-between items-center border-b border-white/10 pb-2 gap-2">
                   <h3 className="text-xs font-extrabold text-gold-400 uppercase tracking-widest">
-                    Custom Display Slideshow Photos ({formData.slides.length} Photos)
+                    Slideshow Photos &amp; 3D Videos ({formData.slides.length} Items)
                   </h3>
 
                   <label className="bg-gold-600/30 hover:bg-gold-600/50 border border-gold-500/40 text-gold-300 font-bold px-3 py-1.5 rounded-lg text-xs uppercase cursor-pointer flex items-center space-x-1.5">
                     <Plus className="w-4 h-4" />
-                    <span>Upload New Photo</span>
-                    <input type="file" accept="image/*" onChange={handleSlidePhotoUpload} className="hidden" />
+                    <span>Upload Photo / Video</span>
+                    <input type="file" accept="image/*,video/*" onChange={handleSlideMediaUpload} className="hidden" />
                   </label>
+                </div>
+
+                {/* Add External Video URL (MP4/WebM) */}
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    value={newVideoUrl}
+                    onChange={(e) => setNewVideoUrl(e.target.value)}
+                    placeholder="Paste MP4 / WebM video URL for 3D jewellery showcase..."
+                    className="flex-1 bg-[#181818] border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white focus:border-gold-500 focus:outline-none font-mono"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddVideoUrl}
+                    className="px-4 py-2 bg-gold-500 hover:bg-gold-400 text-black font-extrabold rounded-xl text-xs uppercase tracking-wider cursor-pointer shrink-0"
+                  >
+                    + Add Video Slide
+                  </button>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                   {formData.slides.map((slide, idx) => (
                     <div key={idx} className="relative group bg-black rounded-xl overflow-hidden border border-white/10 p-2">
-                      <img src={slide.img} alt={slide.titleEn} className="w-full h-28 object-cover rounded-lg" />
+                      {slide.mediaType === 'video' && slide.videoUrl ? (
+                        <video
+                          src={slide.videoUrl}
+                          muted
+                          loop
+                          autoPlay
+                          playsInline
+                          className="w-full h-28 object-cover rounded-lg bg-black"
+                        />
+                      ) : (
+                        <img src={slide.img} alt={slide.titleEn} className="w-full h-28 object-cover rounded-lg" referrerPolicy="no-referrer" />
+                      )}
                       <div className="mt-2 text-left">
                         <p className="text-xs font-bold text-white truncate">{slide.titleEn}</p>
                         <p className="text-[10px] text-gray-400 font-cairo truncate">{slide.titleAr}</p>
@@ -751,7 +838,7 @@ export function DirectSettingsPanel({
                       <button
                         onClick={() => handleDeleteSlide(idx)}
                         className="absolute top-3 right-3 bg-rose-600 hover:bg-rose-500 text-white p-1.5 rounded-lg shadow cursor-pointer opacity-90 group-hover:opacity-100"
-                        title="Delete photo"
+                        title="Delete media item"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -766,25 +853,25 @@ export function DirectSettingsPanel({
           {activeTab === 'pricing' && (
             <div className="space-y-6">
               
-              {/* MAKING CHARGE % (1% - 10%) */}
+              {/* MAKING CHARGE % (0% - 10%) */}
               <div className="border border-gold-500/20 bg-[#121212] p-5 rounded-2xl space-y-3">
                 <h3 className="text-xs font-extrabold text-gold-400 uppercase tracking-widest border-b border-white/10 pb-2 flex items-center space-x-2">
                   <Percent className="w-4 h-4" />
-                  <span>Making Charge Percentage (1% to 10%)</span>
+                  <span>Making Charge Percentage (0% to 10%)</span>
                 </h3>
 
                 <div className="flex items-center space-x-6">
                   <input 
                     type="range"
-                    min="1"
+                    min="0"
                     max="10"
                     step="0.5"
-                    value={formData.makingChargePercent || 2}
+                    value={formData.makingChargePercent ?? 2}
                     onChange={(e) => handleInputChange('makingChargePercent', parseFloat(e.target.value))}
                     className="w-full accent-gold-500 h-2 bg-black rounded-lg cursor-pointer"
                   />
                   <div className="bg-gold-500 text-black font-black font-mono text-xl px-4 py-1.5 rounded-xl shrink-0">
-                    {formData.makingChargePercent || 2}%
+                    {formData.makingChargePercent ?? 2}%
                   </div>
                 </div>
               </div>
@@ -1141,7 +1228,6 @@ export function DirectSettingsPanel({
               onUpdateState={(updates) => {
                 setFormData(prev => ({ ...prev, ...updates }));
               }}
-              onTestVisualAlert={onTestVisualAlert}
             />
           )}
 

@@ -1,5 +1,8 @@
 export interface Slide {
   img: string;
+  mediaType?: 'image' | 'video';
+  videoUrl?: string;
+  code?: string;
   subEn: string;
   subAr: string;
   titleEn: string;
@@ -15,6 +18,7 @@ export interface UserAccount {
   email: string;
   phone: string;
   country: string;
+  branch?: string;
   username: string;
   password: string;
   status: 'pending' | 'approved' | 'rejected';
@@ -32,6 +36,25 @@ export interface HelplineQuery {
   createdAt: string;
   status: 'unread' | 'read';
 }
+
+export type SignageThemeId =
+  | 'royal-emerald'
+  | 'dark-obsidian'
+  | 'ivory-luxury'
+  | 'velvet-burgundy'
+  | 'classic-bullion'
+  | 'modern-minimalist'
+  | 'rose-gold-luxury'
+  | 'charcoal-gold'
+  | 'emerald-gold'
+  | 'crimson-gold'
+  | 'sapphire-gold'
+  | 'obsidian-gold'
+  | 'oman-national'
+  | 'eid-mubarak'
+  | 'wedding-luxury'
+  | 'winter-frost'
+  | 'summer-glow';
 
 export interface AppState {
   adminUser: string;
@@ -61,9 +84,9 @@ export interface AppState {
   slides: Slide[];
   
   // Phase 3 Customization fields
-  weightUnit?: string; // Weight unit selection (single)
-  selectedWeightUnits?: string[]; // Multi-select weight units (e.g. ['Gram', 'Ounce', 'Pavan', 'Tola', 'KG', 'TT Bar'])
-  mainPurities?: ('24K' | '22K' | '21K' | '18K')[]; // Strictly 3 purities
+  weightUnit?: string; // Active interactive weight unit selection
+  selectedWeightUnits?: string[]; // Multi-select weight units
+  mainPurities?: ('24K' | '22K' | '21K' | '18K')[]; // Displayed gold purities
   multiCountryList?: string[]; // Flexible list of selected global countries
 
   // Dynamic factors for international rates relative to USD per gram
@@ -84,22 +107,24 @@ export interface AppState {
   selectedCurrency?: 'OMR' | 'USD' | 'EUR'; // Selected display currency
   omrToUsdRate?: number; // Fetched OMR to USD exchange rate
   omrToEurRate?: number; // Fetched OMR to EUR exchange rate
-  selectedTheme?: 'charcoal-gold' | 'emerald-gold' | 'crimson-gold' | 'sapphire-gold' | 'obsidian-gold' | 'oman-national' | 'eid-mubarak' | 'wedding-luxury' | 'winter-frost' | 'summer-glow' | 'rose-gold-luxury'; // Selected visual theme
-  makingChargePercent?: number; // Custom making charge percentage (1% to 10%)
+  selectedTheme?: SignageThemeId; // Selected visual theme
+  makingChargePercent?: number; // Custom making charge percentage (0% to 10%)
   enableBezel?: boolean; // Toggle simulating physical bezel border
   lastSynced?: number; // timestamp in ms of last successful API gold sync
+  signageLangMode?: 'en' | 'ar' | 'auto'; // Signage language display / loop mode
+  audioMode?: 'quran' | 'radio'; // Signage audio player source
   
   // Shop Name One-Time Edit & Lock Enforcement
-  shopNameLocked?: boolean; // true = permanently locked after first edit
-  shopNameEditCount?: number; // 0 = initial registration name (1 edit remaining), 1 = edited & locked
-  initialShopNameEn?: string; // Original shop name from registration
+  shopNameLocked?: boolean;
+  shopNameEditCount?: number;
+  initialShopNameEn?: string;
 
   // Google Slides Signage Integration
   googleSlidesEnabled?: boolean;
   googleSlidesPresentationId?: string;
   googleSlidesUrl?: string;
   googleSlidesDelayMs?: number; // Slide transition speed in ms (default 5000)
-  googleSlidesMode?: 'embed' | 'overlay' | 'slideshow'; // Mode of display
+  googleSlidesMode?: 'embed' | 'overlay' | 'slideshow';
   googleSlidesTitle?: string;
 
   // Custom Price Milestone Alerts
